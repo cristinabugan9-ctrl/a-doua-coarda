@@ -1,5 +1,6 @@
 import { createFileRoute, Link, notFound, type ErrorComponentProps } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
+import { PurchaseRequestForm } from "@/components/purchase-request-form";
 import { formatPrice, getInstrument, SHOP_NAME } from "@/lib/instruments";
 
 export const Route = createFileRoute("/instrumente/$slug")({
@@ -92,6 +93,14 @@ function InstrumentPage() {
               </div>
             ))}
           </dl>
+
+          <div className="mt-10">
+            <PurchaseRequestForm
+              key={instrument.slug}
+              slug={instrument.slug}
+              instrumentName={instrument.name}
+            />
+          </div>
         </div>
       </div>
     </div>
