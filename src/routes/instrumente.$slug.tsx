@@ -1,5 +1,5 @@
 import { createFileRoute, Link, notFound, type ErrorComponentProps } from "@tanstack/react-router";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, CreditCard } from "lucide-react";
 import { PurchaseRequestForm } from "@/components/purchase-request-form";
 import { formatPrice, getInstrument, SHOP_NAME } from "@/lib/instruments";
 
@@ -94,7 +94,22 @@ function InstrumentPage() {
             ))}
           </dl>
 
-          <div className="mt-10">
+          <div className="mt-10 border-2 border-ink bg-ink p-6 text-ink-foreground">
+            <h2 className="text-2xl font-bold">Nu poți veni la magazin?</h2>
+            <p className="mt-1 text-sm opacity-85">
+              Comandă cu livrare și plătește cu cardul.
+            </p>
+            <Link
+              to="/comanda/$slug"
+              params={{ slug: instrument.slug }}
+              className="mt-5 inline-flex items-center gap-2 border-2 border-ink-foreground bg-primary px-6 py-3.5 text-sm font-semibold uppercase tracking-[0.16em] text-primary-foreground transition-transform hover:-translate-y-0.5"
+            >
+              <CreditCard className="size-4" aria-hidden />
+              Plătește cu cardul
+            </Link>
+          </div>
+
+          <div className="mt-6">
             <PurchaseRequestForm
               key={instrument.slug}
               slug={instrument.slug}

@@ -34,5 +34,7 @@ use the editor.
 - The instrument catalog (names, prices, condition, photos) and the shop name live only in `src/lib/instruments.ts`; pages read from it. Why: one place to change stock or rename the shop.
 - Product photos are Lovable asset pointers in `src/assets/*.asset.json`, never binaries in the repo. Why: keeps the repository light.
 - Format prices with `formatPrice`, not `toLocaleString`. Why: locale formatting can differ between server and browser and break hydration.
-- Purchase requests go through `submitPurchaseRequest` (`src/lib/purchase-requests.functions.ts`): it stores a row in `purchase_requests` with the server admin client, then emails the project owner with `notifyOwner`. The table has no visitor-facing policies. Why: visitors must never read other people's requests.
-- Form validation rules live in `src/lib/purchase-requests.ts` and are shared by the form and the server.
+- Requests and card orders go through the server functions in `src/lib/purchase-requests.functions.ts`, which call `storePurchaseRequest` (`purchase-requests.server.ts`): it stores a row in `purchase_requests` with the server admin client, then emails the project owner with `notifyOwner`. The table has no visitor-facing policies. Why: visitors must never read other people's requests.
+- Form validation rules live in `src/lib/purchase-requests.ts` and are shared by the forms and the server.
+- Card payment is simulated: card details are validated in the browser with `cardProblem` and are never sent to the server, stored or logged. Why: the shop is fictional and has no payment provider.
+- Company details for the footer live only in `src/lib/company.ts`.

@@ -10,11 +10,17 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ComandaSlugRouteImport } from './routes/comanda.$slug'
 import { Route as InstrumenteSlugRouteImport } from './routes/instrumente.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ComandaSlugRoute = ComandaSlugRouteImport.update({
+  id: '/comanda/$slug',
+  path: '/comanda/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const InstrumenteSlugRoute = InstrumenteSlugRouteImport.update({
@@ -25,27 +31,31 @@ const InstrumenteSlugRoute = InstrumenteSlugRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/comanda/$slug': typeof ComandaSlugRoute
   '/instrumente/$slug': typeof InstrumenteSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/comanda/$slug': typeof ComandaSlugRoute
   '/instrumente/$slug': typeof InstrumenteSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/comanda/$slug': typeof ComandaSlugRoute
   '/instrumente/$slug': typeof InstrumenteSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/instrumente/$slug'
+  fullPaths: '/' | '/comanda/$slug' | '/instrumente/$slug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/instrumente/$slug'
-  id: '__root__' | '/' | '/instrumente/$slug'
+  to: '/' | '/comanda/$slug' | '/instrumente/$slug'
+  id: '__root__' | '/' | '/comanda/$slug' | '/instrumente/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ComandaSlugRoute: typeof ComandaSlugRoute
   InstrumenteSlugRoute: typeof InstrumenteSlugRoute
 }
 
@@ -56,6 +66,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/comanda/$slug': {
+      id: '/comanda/$slug'
+      path: '/comanda/$slug'
+      fullPath: '/comanda/$slug'
+      preLoaderRoute: typeof ComandaSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/instrumente/$slug': {
@@ -70,6 +87,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ComandaSlugRoute: ComandaSlugRoute,
   InstrumenteSlugRoute: InstrumenteSlugRoute,
 }
 export const routeTree = rootRouteImport

@@ -18,32 +18,38 @@ export type Database = {
         Row: {
           created_at: string
           customer_name: string
+          delivery_address: string | null
           email: string | null
           id: string
           instrument_name: string
           instrument_slug: string
           message: string | null
+          payment_method: string
           phone: string
         }
         ComputedFields: never
         Insert: {
           created_at?: string
           customer_name: string
+          delivery_address?: string | null
           email?: string | null
           id?: string
           instrument_name: string
           instrument_slug: string
           message?: string | null
+          payment_method?: string
           phone: string
         }
         Update: {
           created_at?: string
           customer_name?: string
+          delivery_address?: string | null
           email?: string | null
           id?: string
           instrument_name?: string
           instrument_slug?: string
           message?: string | null
+          payment_method?: string
           phone?: string
         }
         Relationships: []
