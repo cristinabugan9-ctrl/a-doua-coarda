@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- The instrument catalog (names, prices, condition, photos) and the shop name live only in `src/lib/instruments.ts`; pages read from it. Why: one place to change stock or rename the shop.
+- Product photos are Lovable asset pointers in `src/assets/*.asset.json`, never binaries in the repo. Why: keeps the repository light.
+- Format prices with `formatPrice`, not `toLocaleString`. Why: locale formatting can differ between server and browser and break hydration.
