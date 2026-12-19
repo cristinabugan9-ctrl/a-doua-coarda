@@ -5,18 +5,24 @@ import { SHOP_NAME } from "@/lib/instruments";
 export function SiteHeader() {
   return (
     <header className="border-b-2 border-ink bg-background">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4 sm:px-8">
+      <div className="mx-auto flex max-w-6xl flex-col items-start gap-2 px-5 sm:flex-row sm:items-center sm:justify-between sm:gap-4 py-4 sm:px-8">
         <Link to="/" className="font-display text-2xl font-black italic tracking-tight text-foreground">
           {SHOP_NAME}
         </Link>
-        <nav aria-label="Principal">
-          <Link
-            to="/"
-            hash="instrumente"
-            className="text-sm font-semibold uppercase tracking-[0.18em] text-foreground underline-offset-8 hover:underline"
-          >
-            Instrumente
-          </Link>
+        <nav aria-label="Principal" className="flex gap-6">
+          {[
+            { hash: "instrumente", label: "Instrumente" },
+            { hash: "despre-noi", label: "Despre noi" },
+          ].map((item) => (
+            <Link
+              key={item.hash}
+              to="/"
+              hash={item.hash}
+              className="text-sm font-semibold uppercase tracking-[0.18em] text-foreground underline-offset-8 hover:underline"
+            >
+              {item.label}
+            </Link>
+          ))}
         </nav>
       </div>
     </header>

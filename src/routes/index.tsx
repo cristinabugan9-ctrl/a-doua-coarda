@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { company } from "@/lib/company";
 import { formatPrice, instruments, SHOP_NAME } from "@/lib/instruments";
 
 const TITLE = `${SHOP_NAME} — instrumente muzicale second-hand`;
@@ -146,6 +147,15 @@ function Index() {
               <p className="mt-2 text-base opacity-85">{item.text}</p>
             </div>
           ))}
+        </div>
+      </section>
+
+      <section id="despre-noi" className="scroll-mt-6 border-t-2 border-ink">
+        <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-20">
+          <h2 className="text-4xl font-black text-foreground sm:text-5xl">Despre noi</h2>
+          <p className="mt-6 max-w-2xl border-l-2 border-primary pl-4 text-lg leading-relaxed text-foreground">
+            {company.students}
+          </p>
         </div>
       </section>
     </>
