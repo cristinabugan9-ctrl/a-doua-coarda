@@ -97,6 +97,9 @@ function Index() {
                     className="aspect-[2/3] w-full object-cover"
                   />
                 </div>
+                <p className="mt-3 border-l-2 border-primary pl-3 text-sm italic leading-relaxed text-muted-foreground">
+                  {instrument.editNote}
+                </p>
                 <div className="mt-5 flex items-start justify-between gap-4">
                   <div className="min-w-0">
                     <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">

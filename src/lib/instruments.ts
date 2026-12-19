@@ -13,6 +13,8 @@ export type Instrument = {
   description: string;
   condition: string;
   conditionNote: string;
+  /** How the photo was edited; shown under the photo. */
+  editNote: string;
   priceLei: number;
   specs: { label: string; value: string }[];
   image: { url: string; width: number; height: number; alt: string };
@@ -30,6 +32,8 @@ export const instruments: Instrument[] = [
     condition: "Stare bună",
     conditionNote:
       "Are urme de folosire: o ciupitură vizibilă pe marginea pickguard-ului, în partea de jos. Restul finisajului arată îngrijit.",
+    editNote:
+      "Am editat fotografia prin schimbarea culorii fundalului în roz și adăugarea unui cadru decorativ cu buline.",
     priceLei: 1150,
     specs: [
       { label: "Corzi", value: "4" },
@@ -54,6 +58,8 @@ export const instruments: Instrument[] = [
       "Un ukulele cu patru corzi și corp cu decupaj, în roșu lucios cu margini deschise la culoare. Marcajele trapezoidale de pe tastieră îi dau un aer de chitară rock, la o dimensiune care încape în orice rucsac.",
     condition: "Stare foarte bună",
     conditionNote: "Fără urme vizibile de folosire în fotografie.",
+    editNote:
+      "Am modificat culoarea ukuleleului, transformând-o în roșu. Ulterior am folosit instrumentul Gradient Tool, aplicând un efect de iluminare cu ajutorul opțiunii Radial Gradient, alegând modul de amestecare Lighten din meniul Layers.",
     priceLei: 420,
     specs: [
       { label: "Corzi", value: "4" },
@@ -79,6 +85,8 @@ export const instruments: Instrument[] = [
     condition: "Stare acceptabilă",
     conditionNote:
       "Are urme clare de folosire: vopseaua este sărită în câteva locuri pe marginile corpului. Sunt urme estetice, vizibile în fotografie.",
+    editNote:
+      "În această imagine am folosit instrumentul Object Selection Tool pentru a selecta obiectul dorit, apoi am aplicat efectul Outer Glow, alegând culoarea albă pentru a crea o aură luminoasă în jurul chitarei.",
     priceLei: 850,
     specs: [
       { label: "Corzi", value: "6" },

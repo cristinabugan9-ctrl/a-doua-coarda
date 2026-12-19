@@ -52,16 +52,21 @@ function InstrumentPage() {
     <div className="mx-auto max-w-6xl px-5 py-10 sm:px-8 lg:py-14">
       <BackLink />
       <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1fr)] lg:gap-16">
-        <div className="self-start border-2 border-ink bg-card shadow-poster">
-          <img
-            src={instrument.image.url}
-            alt={instrument.image.alt}
-            width={instrument.image.width}
-            height={instrument.image.height}
-            fetchPriority="high"
-            className="aspect-[2/3] w-full object-cover"
-          />
-        </div>
+        <figure className="min-w-0 self-start">
+          <div className="border-2 border-ink bg-card shadow-poster">
+            <img
+              src={instrument.image.url}
+              alt={instrument.image.alt}
+              width={instrument.image.width}
+              height={instrument.image.height}
+              fetchPriority="high"
+              className="aspect-[2/3] w-full object-cover"
+            />
+          </div>
+          <figcaption className="mt-6 border-l-2 border-primary pl-3 text-sm italic leading-relaxed text-muted-foreground">
+            {instrument.editNote}
+          </figcaption>
+        </figure>
 
         <div className="min-w-0 lg:pt-6">
           <p className="text-sm font-semibold uppercase tracking-[0.22em] text-primary">
